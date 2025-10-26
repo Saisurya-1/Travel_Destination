@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import './App.css';
 
+// Use environment variable for API base (make sure you set VITE_API_URL!)
+const API_BASE = `${import.meta.env.VITE_API_URL}/api/destinations`;
+
 function App() {
   const [destinations, setDestinations] = useState([]);
   const [form, setForm] = useState({
@@ -8,8 +11,6 @@ function App() {
     location: '',
     description: ''
   });
-
-  const API_BASE = 'http://localhost:5000/api/destinations';
 
   // ✅ Fetch all destinations from backend
   const fetchDestinations = async () => {
@@ -26,12 +27,11 @@ function App() {
 
   useEffect(() => {
     fetchDestinations();
+    // eslint-disable-next-line
   }, []);
 
   // ✅ Add a new destination
   const handleAdd = async () => {
-    console.log('📤 Sending data to backend:', form);
-
     if (!form.name.trim() || !form.location.trim() || !form.description.trim()) {
       alert('⚠️ Please fill all fields before submitting.');
       return;
@@ -40,9 +40,7 @@ function App() {
     try {
       const res = await fetch(API_BASE, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: form.name.trim(),
           location: form.location.trim(),
@@ -51,11 +49,7 @@ function App() {
       });
 
       const data = await res.json();
-      console.log('📥 Backend response:', data);
-
-      if (!res.ok) {
-        throw new Error(data.message || 'Failed to add destination');
-      }
+      if (!res.ok) throw new Error(data.message || 'Failed to add destination');
 
       alert('✅ Destination added successfully!');
       setForm({ name: '', location: '', description: '' });

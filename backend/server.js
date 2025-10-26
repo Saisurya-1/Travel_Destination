@@ -10,7 +10,18 @@ const app = express();
 connectDB();
 
 // ✅ Enable JSON parsing BEFORE routes
+import cors from "cors";
+import express from "express";
+
+
+app.use(cors({
+  origin: ["https://travel-destination-git-master-suryas-projects-da24ed7a.vercel.app"], // 👈 your deployed frontend URL
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  credentials: true
+}));
+
 app.use(express.json());
+
 app.use(express.urlencoded({ extended: true }));
 
 // ✅ CORS setup — allow your frontend
